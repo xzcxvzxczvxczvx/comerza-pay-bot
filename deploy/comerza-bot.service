@@ -1,0 +1,23 @@
+[Unit]
+Description=Comerza Discord Pay Bot
+Documentation=https://github.com/OWNER/REPO/blob/main/docs/DEPLOY.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=comerza
+Group=comerza
+WorkingDirectory=/opt/comerza-bot
+EnvironmentFile=/etc/comerza-bot.env
+ExecStart=/usr/bin/node /opt/comerza-bot/dist/index.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=comerza-bot
+
+[Install]
+WantedBy=multi-user.target
